@@ -1,11 +1,11 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, GraduationCap, MapPin, Send } from "lucide-react";
-import { profile, typingRoles } from "../data/portfolio";
-import { useTypewriter } from "../hooks/useTypewriter";
-import { ButtonLink, external } from "../components/ui/Button";
-import { GithubIcon, LinkedinIcon } from "../components/ui/Icons";
-import { ProfilePhoto } from "../components/ProfilePhoto";
-import { ResumeButton } from "../components/ResumeButton";
+import { profile, typingRoles } from "./portfolio";
+import { useTypewriter } from "./useTypewriter";
+import { ButtonLink, external } from "./Button";
+import { GithubIcon, LinkedinIcon } from "./Icons";
+import { ProfilePhoto } from "./ProfilePhoto";
+import { ResumeButton } from "./ResumeButton";
 
 export function Hero() {
   const reduce = useReducedMotion();

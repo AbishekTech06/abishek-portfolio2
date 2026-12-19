@@ -1,9 +1,9 @@
 import { BarChart3, Code2, Globe, Sprout, Wrench } from "lucide-react";
-import { currentlyLearning, skillCategories, type SkillCategory } from "../data/portfolio";
-import { Section } from "../components/ui/Section";
-import { Reveal } from "../components/ui/Reveal";
-import { GlassCard } from "../components/ui/GlassCard";
-import { Badge } from "../components/ui/Badge";
+import { currentlyLearning, skillCategories, type SkillCategory } from "./portfolio";
+import { Section } from "./Section";
+import { Reveal } from "./Reveal";
+import { GlassCard } from "./GlassCard";
+import { Badge } from "./Badge";
 
 const icons: Record<SkillCategory["icon"], typeof Code2> = { code: Code2, chart: BarChart3, globe: Globe, wrench: Wrench };
 

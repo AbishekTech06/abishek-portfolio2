@@ -1,11 +1,11 @@
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import { CheckCircle2, Loader2, Mail, MapPin, Phone, Send } from "lucide-react";
-import { profile } from "../data/portfolio";
-import { Section } from "../components/ui/Section";
-import { Reveal } from "../components/ui/Reveal";
-import { GlassCard } from "../components/ui/GlassCard";
-import { Button, ButtonLink, external } from "../components/ui/Button";
-import { GithubIcon, LinkedinIcon } from "../components/ui/Icons";
+import { profile } from "./portfolio";
+import { Section } from "./Section";
+import { Reveal } from "./Reveal";
+import { GlassCard } from "./GlassCard";
+import { Button, ButtonLink, external } from "./Button";
+import { GithubIcon, LinkedinIcon } from "./Icons";
 
 type Fields = { name: string; email: string; message: string };
 type Errors = Partial<Record<keyof Fields, string>>;

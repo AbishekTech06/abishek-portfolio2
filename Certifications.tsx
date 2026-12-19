@@ -1,8 +1,8 @@
 import { Award, CheckCircle2, Clock } from "lucide-react";
-import { certifications } from "../data/portfolio";
-import { Section } from "../components/ui/Section";
-import { Reveal } from "../components/ui/Reveal";
-import { GlassCard } from "../components/ui/GlassCard";
+import { certifications } from "./portfolio";
+import { Section } from "./Section";
+import { Reveal } from "./Reveal";
+import { GlassCard } from "./GlassCard";
 
 export function Certifications() {
   return (

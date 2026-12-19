@@ -1,9 +1,9 @@
 import { BookOpenCheck, FolderGit2, GraduationCap, Briefcase } from "lucide-react";
-import { aboutParagraphs, interests, internships, profile, projects } from "../data/portfolio";
-import { Section } from "../components/ui/Section";
-import { Reveal } from "../components/ui/Reveal";
-import { GlassCard } from "../components/ui/GlassCard";
-import { Badge } from "../components/ui/Badge";
+import { aboutParagraphs, interests, internships, profile, projects } from "./portfolio";
+import { Section } from "./Section";
+import { Reveal } from "./Reveal";
+import { GlassCard } from "./GlassCard";
+import { Badge } from "./Badge";
 
 const facts = [
   { icon: GraduationCap, label: "Degree", value: `${profile.degree} AI & DS`, sub: profile.period },

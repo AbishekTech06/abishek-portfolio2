@@ -1,7 +1,7 @@
 import { Mail } from "lucide-react";
-import { navItems, profile } from "../data/portfolio";
-import { GithubIcon, LinkedinIcon } from "./ui/Icons";
-import { external } from "./ui/Button";
+import { navItems, profile } from "./portfolio";
+import { GithubIcon, LinkedinIcon } from "./Icons";
+import { external } from "./Button";
 
 export function Footer() {
   const year = new Date().getFullYear();

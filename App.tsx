@@ -1,18 +1,18 @@
-import { Background } from "./components/Background";
-import { BackToTop } from "./components/BackToTop";
-import { CustomCursor } from "./components/CustomCursor";
-import { Footer } from "./components/Footer";
-import { Navbar } from "./components/Navbar";
-import { ScrollProgress } from "./components/ScrollProgress";
-import { useTheme } from "./hooks/useTheme";
-import { About } from "./sections/About";
-import { Certifications } from "./sections/Certifications";
-import { Contact } from "./sections/Contact";
-import { Education } from "./sections/Education";
-import { Hero } from "./sections/Hero";
-import { Internships } from "./sections/Internships";
-import { Projects } from "./sections/Projects";
-import { Skills } from "./sections/Skills";
+import { Background } from "./Background";
+import { BackToTop } from "./BackToTop";
+import { CustomCursor } from "./CustomCursor";
+import { Footer } from "./Footer";
+import { Navbar } from "./Navbar";
+import { ScrollProgress } from "./ScrollProgress";
+import { useTheme } from "./useTheme";
+import { About } from "./About";
+import { Certifications } from "./Certifications";
+import { Contact } from "./Contact";
+import { Education } from "./Education";
+import { Hero } from "./Hero";
+import { Internships } from "./Internships";
+import { Projects } from "./Projects";
+import { Skills } from "./Skills";
 
 export default function App() {
   const { theme, toggle } = useTheme();

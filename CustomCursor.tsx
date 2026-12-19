@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { useMediaQuery } from "../hooks/useMediaQuery";
+import { useMediaQuery } from "./useMediaQuery";
 
 /** Decorative cursor follower for mouse users only. The native cursor stays visible. */
 export function CustomCursor() {

@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, Moon, Sun, X } from "lucide-react";
-import { navItems, profile } from "../data/portfolio";
-import { useActiveSection } from "../hooks/useActiveSection";
-import type { Theme } from "../hooks/useTheme";
+import { navItems, profile } from "./portfolio";
+import { useActiveSection } from "./useActiveSection";
+import type { Theme } from "./useTheme";
 
 const ids = navItems.map((n) => n.id);
 

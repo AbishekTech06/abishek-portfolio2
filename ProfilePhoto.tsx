@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { profile } from "../data/portfolio";
+import { profile } from "./portfolio";
 
 /**
  * Circular portrait with an emerald glow. Crops slightly inside the frame so the

@@ -1,8 +1,8 @@
 import { GraduationCap, School } from "lucide-react";
-import { education } from "../data/portfolio";
-import { Section } from "../components/ui/Section";
-import { Reveal } from "../components/ui/Reveal";
-import { GlassCard } from "../components/ui/GlassCard";
+import { education } from "./portfolio";
+import { Section } from "./Section";
+import { Reveal } from "./Reveal";
+import { GlassCard } from "./GlassCard";
 
 export function Education() {
   return (

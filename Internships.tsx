@@ -1,8 +1,8 @@
 import { Briefcase } from "lucide-react";
-import { internships, projects } from "../data/portfolio";
-import { Section } from "../components/ui/Section";
-import { Reveal } from "../components/ui/Reveal";
-import { GlassCard } from "../components/ui/GlassCard";
+import { internships, projects } from "./portfolio";
+import { Section } from "./Section";
+import { Reveal } from "./Reveal";
+import { GlassCard } from "./GlassCard";
 
 export function Internships() {
   return (
