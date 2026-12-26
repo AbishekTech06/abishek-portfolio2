@@ -1,55 +1,44 @@
-# Abishek K — Portfolio
+# Abishek K. — Developer Portfolio
 
-React · Vite · TypeScript · Tailwind CSS v4 · Framer Motion · Lucide React
+React 19 · Vite 6 · TypeScript · Tailwind CSS v4 · Framer Motion 12 · Lucide React
 
 ## Run locally
 
 ```bash
 npm install
 npm run dev        # http://localhost:5173
-npm run typecheck  # optional TypeScript check
+npm run typecheck  # TypeScript check across all root .ts/.tsx files
 npm run build      # production build into dist/
 npm run preview
 ```
 
 Requires Node 18.18+ (Node 20 or 22 recommended).
 
+## Project Structure
+
+This project uses a flat root layout configured in `index.html`, `vite.config.ts`, and `tsconfig.json`:
+
+- `portfolio.ts` — Single source of truth for profile info, skills, projects, internships, education, and certifications.
+- `App.tsx`, `main.tsx`, `index.css` — Application shell, lazy-loaded sections, Pink + Black theme tokens, and error boundary.
+- `Navbar.tsx`, `Hero.tsx`, `ProfilePhoto.tsx`, `About.tsx`, `Skills.tsx`, `Projects.tsx`, `Internships.tsx`, `Education.tsx`, `Certifications.tsx`, `Contact.tsx`, `Footer.tsx` — Portfolio UI sections.
+- `Background.tsx`, `GlassCard.tsx`, `LoadingScreen.tsx`, `NotFound.tsx`, `ResumeButton.tsx` — Visual effects, 404 route, and resume availability check.
+- `useTheme.ts`, `useActiveSection.ts`, `useTypewriter.ts`, `useMediaQuery.ts` — Custom hooks.
+
 ## Add your resume (enables "Download Resume")
 
-Copy your PDF to `public/Abishek_K_Resume.pdf` (exact name). Until the file exists, the button opens a pre-filled
-"Resume request" email instead, so it never leads to a broken link. To use a different name, edit `resumePath`
-and `resumeFileName` in `src/data/portfolio.ts`.
+Place your PDF at `Abishek_K_Resume.pdf` in the project root (or serve it at `/Abishek_K_Resume.pdf`). Until the file exists, `ResumeButton.tsx` gracefully falls back to a pre-filled "Request Resume" email link. To use a different name, edit `resumePath` and `resumeFileName` in `portfolio.ts`.
 
 ## Edit content
 
-Everything (bio, skills, projects, internships, education, certifications, links) lives in
-`src/data/portfolio.ts`. Sections read from it, so no component edits are needed for text changes.
-
-Replace the photo by overwriting `public/profile-900.webp` (900×900) and `public/profile-450.webp` (450×450).
+Everything (bio, skills, projects, internships, education, certifications, links) lives in `portfolio.ts`. Replace the portrait by overwriting `profile-900.webp` (900×900) and `profile-450.webp` (450×450).
 
 ## Deploy to Vercel
 
-**Option A: Git (recommended)**
-1. Create a GitHub repo and push this folder (`git init && git add . && git commit -m "Portfolio" && git remote add origin <url> && git push -u origin main`).
-2. Go to vercel.com → **Add New… → Project** → import the repo.
-3. Vercel detects Vite. Keep: Build Command `npm run build`, Output Directory `dist`. Click **Deploy**.
-4. Every push to `main` redeploys automatically.
-
-**Option B: CLI**
-```bash
-npm i -g vercel
-vercel          # preview deploy (first run asks you to log in and link the project)
-vercel --prod   # production deploy
-```
-
-After deploying, optional polish:
-- In `index.html`, change `og:image` to the absolute URL, e.g. `https://YOUR-DOMAIN/profile-900.webp`, and add
-  `<link rel="canonical" href="https://YOUR-DOMAIN/" />` so link previews on LinkedIn/WhatsApp work.
-- Add a custom domain under Project → Settings → Domains.
+1. Push the repository to GitHub or deploy via Vercel CLI (`vercel --prod`).
+2. Keep `vercel.json` settings: Build Command `npm run build`, Output Directory `dist`.
+3. In `index.html`, replace `https://YOUR-DOMAIN/` in `<link rel="canonical">` and `og:url` with your confirmed production domain, and set `og:image` / `twitter:image` to absolute URLs.
 
 ## Notes
 
-- The contact form validates input and then opens the visitor's email app with the message pre-filled (no backend
-  or third-party service needed). To receive messages without the email app, connect a form service such as
-  Formspree or EmailJS in `src/sections/Contact.tsx` (`onSubmit`).
-- Theme (dark/light) is remembered in `localStorage`. Animations respect `prefers-reduced-motion`.
+- The contact form validates Name, Email, Subject, and Message, then opens the visitor's email app via `mailto:` (no backend required).
+- Theme (`dark` / `light`) is persisted in `localStorage`. Animations respect `prefers-reduced-motion`.

@@ -1,5 +1,7 @@
 // Single source of truth for all portfolio content.
 // Edit this file to update the site. Only facts supplied by Abishek are included.
+import profile900 from "./profile-900.webp";
+import profile450 from "./profile-450.webp";
 
 export const profile = {
   name: "ABISHEK K",
@@ -22,12 +24,13 @@ export const profile = {
   // Put your resume PDF at public/Abishek_K_Resume.pdf and the Download Resume button will serve it.
   resumePath: "/Abishek_K_Resume.pdf",
   resumeFileName: "Abishek_K_Resume.pdf",
-  photo: { src900: "/profile-900.webp", src450: "/profile-450.webp" },
+  photo: { src900: profile900, src450: profile450 },
 };
 
 export const typingRoles = ["AI/ML Enthusiast", "Data Science Learner", "Data Analyst", "Full Stack Developer"];
 
 export const navItems = [
+  { id: "top", label: "Home" },
   { id: "about", label: "About" },
   { id: "skills", label: "Skills" },
   { id: "projects", label: "Projects" },

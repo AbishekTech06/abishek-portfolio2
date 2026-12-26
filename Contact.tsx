@@ -7,7 +7,7 @@ import { GlassCard } from "./GlassCard";
 import { Button, ButtonLink, external } from "./Button";
 import { GithubIcon, LinkedinIcon } from "./Icons";
 
-type Fields = { name: string; email: string; message: string };
+type Fields = { name: string; email: string; subject: string; message: string };
 type Errors = Partial<Record<keyof Fields, string>>;
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -17,15 +17,16 @@ function validate(v: Fields): Errors {
   if (v.name.trim().length < 2) e.name = "Please enter your name (at least 2 characters).";
   if (!v.email.trim()) e.email = "Please enter your email address.";
   else if (!emailPattern.test(v.email.trim())) e.email = "Please enter a valid email address.";
+  if (v.subject.trim().length < 3) e.subject = "Please enter a subject (at least 3 characters).";
   if (v.message.trim().length < 10) e.message = "Please write a message of at least 10 characters.";
   return e;
 }
 
 const inputBase =
-  "w-full rounded-2xl border bg-glass px-4 py-3 text-[15px] text-fg placeholder:text-muted/70 outline-none transition-colors focus:border-accent";
+  "w-full rounded-2xl border bg-glass px-4 py-3 text-[15px] text-fg placeholder:text-muted/70 outline-none transition-colors focus:border-accent-hot";
 
 export function Contact() {
-  const [values, setValues] = useState<Fields>({ name: "", email: "", message: "" });
+  const [values, setValues] = useState<Fields>({ name: "", email: "", subject: "", message: "" });
   const [errors, setErrors] = useState<Errors>({});
   const [touched, setTouched] = useState<Partial<Record<keyof Fields, boolean>>>({});
   const [status, setStatus] = useState<"idle" | "sending" | "done">("idle");
@@ -45,19 +46,19 @@ export function Contact() {
     e.preventDefault();
     const found = validate(values);
     setErrors(found);
-    setTouched({ name: true, email: true, message: true });
+    setTouched({ name: true, email: true, subject: true, message: true });
     if (Object.keys(found).length) {
-      const first = (["name", "email", "message"] as const).find((k) => found[k]);
+      const first = (["name", "email", "subject", "message"] as const).find((k) => found[k]);
       if (first) document.getElementById(`field-${first}`)?.focus();
       return;
     }
     setStatus("sending");
-    const subject = encodeURIComponent(`Portfolio enquiry from ${values.name.trim()}`);
+    const subject = encodeURIComponent(`${values.subject.trim()} — from ${values.name.trim()}`);
     const body = encodeURIComponent(`${values.message.trim()}\n\n— ${values.name.trim()}\n${values.email.trim()}`);
     window.setTimeout(() => {
       window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
       setStatus("done");
-    }, 400);
+    }, 350);
   };
 
   const field = (k: keyof Fields) => ({
@@ -88,72 +89,88 @@ export function Contact() {
       <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
         <Reveal>
           <div className="space-y-4">
-            {info.map(({ icon: Icon, label, value, href }) => {
-              const body = (
-                <>
+            {info.map(({ icon: Icon, label, value, href }) => (
+              <GlassCard key={label} className="p-5">
+                <div className="flex items-center gap-4">
                   <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-accent-strong/15 text-accent">
                     <Icon size={20} />
                   </span>
-                  <span className="min-w-0">
-                    <span className="block text-xs text-muted">{label}</span>
-                    <span className="block break-words text-[15px] font-medium">{value}</span>
-                  </span>
-                </>
-              );
-              return href ? (
-                <a key={label} href={href} className="glass flex items-center gap-4 rounded-2xl p-4 transition-colors hover:border-accent">
-                  {body}
-                </a>
-              ) : (
-                <div key={label} className="glass flex items-center gap-4 rounded-2xl p-4">
-                  {body}
+                  <div className="min-w-0">
+                    <p className="text-xs text-muted">{label}</p>
+                    {href ? (
+                      <a href={href} className="block truncate font-medium transition-colors hover:text-accent">
+                        {value}
+                      </a>
+                    ) : (
+                      <p className="font-medium">{value}</p>
+                    )}
+                  </div>
                 </div>
-              );
-            })}
-            <div className="flex flex-wrap gap-3 pt-2">
-              <ButtonLink href={`mailto:${profile.email}`}>
-                <Mail size={16} /> Email Me
-              </ButtonLink>
-              <ButtonLink href={profile.linkedin} {...external} variant="outline">
-                <LinkedinIcon className="h-4 w-4" /> LinkedIn
-              </ButtonLink>
-              <ButtonLink href={profile.github} {...external} variant="outline">
-                <GithubIcon className="h-4 w-4" /> GitHub
-              </ButtonLink>
-            </div>
+              </GlassCard>
+            ))}
+
+            <GlassCard className="p-6">
+              <p className="text-sm text-muted">Connect with me</p>
+              <div className="mt-4 flex flex-wrap gap-3">
+                <ButtonLink href={profile.github} {...external} size="sm" variant="outline">
+                  <GithubIcon className="h-4 w-4" /> GitHub
+                </ButtonLink>
+                <ButtonLink href={profile.linkedin} {...external} size="sm" variant="outline">
+                  <LinkedinIcon className="h-4 w-4" /> LinkedIn
+                </ButtonLink>
+              </div>
+            </GlassCard>
           </div>
         </Reveal>
 
         <Reveal delay={0.1}>
-          <GlassCard className="p-7 sm:p-9">
-            <form onSubmit={onSubmit} noValidate aria-label="Contact form" className="space-y-5">
-              <div>
-                <label htmlFor="field-name" className="mb-2 block text-sm font-medium">Name</label>
-                <input type="text" autoComplete="name" placeholder="Your name" {...field("name")} />
-                {err("name")}
+          <GlassCard className="neon-border p-7 sm:p-9">
+            <form onSubmit={onSubmit} noValidate className="space-y-5">
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="field-name" className="mb-2 block text-xs font-medium text-muted">
+                    Name
+                  </label>
+                  <input type="text" placeholder="Your name" autoComplete="name" {...field("name")} />
+                  {err("name")}
+                </div>
+                <div>
+                  <label htmlFor="field-email" className="mb-2 block text-xs font-medium text-muted">
+                    Email
+                  </label>
+                  <input type="email" placeholder="you@example.com" autoComplete="email" {...field("email")} />
+                  {err("email")}
+                </div>
               </div>
               <div>
-                <label htmlFor="field-email" className="mb-2 block text-sm font-medium">Email</label>
-                <input type="email" autoComplete="email" placeholder="you@company.com" {...field("email")} />
-                {err("email")}
+                <label htmlFor="field-subject" className="mb-2 block text-xs font-medium text-muted">
+                  Subject
+                </label>
+                <input type="text" placeholder="Project collaboration, internship, or inquiry" {...field("subject")} />
+                {err("subject")}
               </div>
               <div>
-                <label htmlFor="field-message" className="mb-2 block text-sm font-medium">Message</label>
-                <textarea rows={5} placeholder="How can I help?" {...field("message")} className={`${field("message").className} resize-y`} />
+                <label htmlFor="field-message" className="mb-2 block text-xs font-medium text-muted">
+                  Message
+                </label>
+                <textarea rows={4} placeholder="Tell me about your project or opportunity..." {...field("message")} />
                 {err("message")}
               </div>
-              <Button type="submit" disabled={status === "sending"} className="w-full sm:w-auto">
-                {status === "sending" ? <Loader2 size={17} className="animate-spin" /> : <Send size={17} />}
-                {status === "sending" ? "Opening your email app…" : "Send Message"}
-              </Button>
-              <div aria-live="polite" className="min-h-[1.25rem] text-sm">
+              <div className="flex flex-wrap items-center gap-4">
+                <Button type="submit" disabled={status === "sending"}>
+                  {status === "sending" ? (
+                    <>
+                      <Loader2 size={16} className="animate-spin" /> Opening email app...
+                    </>
+                  ) : (
+                    <>
+                      <Send size={16} /> Send Message
+                    </>
+                  )}
+                </Button>
                 {status === "done" && (
-                  <p className="flex items-start gap-2 text-accent">
-                    <CheckCircle2 size={17} className="mt-0.5 shrink-0" />
-                    <span>
-                      Your email app should now be open with the message ready to send. If it didn't open, write to{" "}
-                      <a className="underline" href={`mailto:${profile.email}`}>{profile.email}</a>.
-                    </span>
+                  <p role="status" className="inline-flex items-center gap-2 text-sm text-accent">
+                    <CheckCircle2 size={16} /> Your email app was opened with the pre-filled message.
                   </p>
                 )}
               </div>

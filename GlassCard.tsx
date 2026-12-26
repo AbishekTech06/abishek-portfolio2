@@ -1,6 +1,6 @@
 import type { HTMLAttributes, MouseEvent } from "react";
 
-/** Glass surface with a soft emerald spotlight that follows the pointer. */
+/** Glass surface with a soft neon-pink spotlight that follows the pointer. */
 export function GlassCard({ className = "", onMouseMove, children, ...rest }: HTMLAttributes<HTMLDivElement>) {
   const handleMove = (e: MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -9,7 +9,11 @@ export function GlassCard({ className = "", onMouseMove, children, ...rest }: HT
     onMouseMove?.(e);
   };
   return (
-    <div className={`glass spotlight rounded-3xl ${className}`} onMouseMove={handleMove} {...rest}>
+    <div
+      className={`glass spotlight rounded-3xl transition-colors duration-300 hover:border-accent-hot/45 ${className}`}
+      onMouseMove={handleMove}
+      {...rest}
+    >
       <div className="relative">{children}</div>
     </div>
   );
